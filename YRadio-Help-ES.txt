@@ -1,0 +1,44 @@
+YRadio 2.0 Beta 3 — MANUAL DE USUARIO
+Aplicación original: fredx181 | Mejoras: PP4MNK
+
+1. INTRODUCCIÓN
+YRadio es un buscador, reproductor y grabador ligero de radio por Internet para Linux. Utiliza Bash y YAD, con mpv o MPlayer para reproducir. Está pensado para Puppy Linux, EasyOS y escritorios X11 compatibles. Necesita conexión a Internet para escuchar y buscar emisoras en línea.
+
+2. PRIMEROS PASOS
+Cierra YRadio antes de instalar el PET. Abre el programa desde Multimedia o ejecuta yradio en una terminal. Al iniciar se carga Favorites. Haz doble clic en una emisora para escucharla. Un solo clic la selecciona para añadirla, eliminarla o grabarla. La zona superior muestra información de reproducción cuando está disponible.
+
+3. BUSCAR EMISORAS
+Selecciona una categoría y pulsa Load. Para buscar en Radio Browser, escribe un nombre o palabras clave (por ejemplo, classic rock, jazz, BBC) y pulsa Load. La consulta debe tener más de dos caracteres. También puedes seleccionar un país. Borra el texto de búsqueda antes de cargar una lista local: la búsqueda tiene prioridad. Los países escritos manualmente pueden requerir mayúscula inicial. Se excluyen emisoras marcadas como averiadas y se solicitan hasta 1.500 resultados por petición. Se prueban automáticamente tres servidores alternativos, con un límite de conexión de 4 segundos y de 12 segundos por petición. No necesitas descargar una base de datos local. Una emisora listada puede estar temporalmente inaccesible.
+
+4. LISTAS Y FAVORITOS
+New crea una lista vacía. Selecciona una emisora, pulsa Add New To y elige una lista, como Favorites. Add-Custom permite introducir manualmente una emisora y su URL de emisión. Remove en la ventana principal elimina una emisora de la lista cargada; Remove en el diálogo de añadir elimina la lista seleccionada. Lee las confirmaciones. Save guarda los resultados de búsqueda en una lista nueva. Recarga la categoría después de modificarla. Recent contiene hasta 100 URL únicas seleccionadas recientemente; reinicia YRadio si la categoría nueva no aparece. Last Station, en la bandeja, reproduce la última emisora guardada; no inicia la reproducción automáticamente al arrancar.
+
+5. REPRODUCCIÓN Y VOLUMEN
+Haz doble clic en una emisora para reproducirla. Pause/Play alterna pausa y reproducción. Stop Stream está disponible en la bandeja y en el mini. Select Player permite elegir entre mpv y MPlayer instalados. Stream Info y Now Playing muestran información disponible de la emisión y canción. Los metadatos dependen de la emisora. Volume Control utiliza los controles de audio del sistema (amixer o pactl); no es un volumen independiente de YRadio. PulseAudio y PipeWire con compatibilidad PulseAudio pueden utilizar pactl.
+
+6. MINIRREPRODUCTOR (PP4MNK)
+Pulsa Mini en la ventana principal o Mini Player en la bandeja. La ventana compacta permanece encima de otras aplicaciones y actualiza su registro desplazable sin cerrarse ni reabrirse. Con xdotool y una detección correcta de ventanas, la principal se oculta automáticamente. Play/Pause, Stop, Record y Volume funcionan sin cerrar el mini. Main, Close o la X recuperan la ventana principal cuando se había ocultado. La reproducción está diseñada para continuar durante el cambio de interfaz. Solo se permite un mini abierto. Si falla la ocultación o restauración, comprueba xdotool y utiliza Restore en la bandeja.
+
+7. GRABAR RADIO POR INTERNET
+En la ventana principal, selecciona la emisora con un clic y pulsa Rip Stream (icono de grabación). En el mini, Record utiliza la emisora actual o la última reproducida. Elige un directorio con permisos de escritura y pulsa Start. YRadio crea una subcarpeta con el nombre de la emisora. Puede separar canciones cuando la emisión proporciona metadatos adecuados. Streamripper tiene prioridad para emisiones ordinarias compatibles; el grabador mpv/Lua gestiona HLS/DASH y actúa como alternativa. Esta alternativa necesita mpv. Puedes grabar varias emisoras diferentes simultáneamente; se rechaza duplicar la misma URL. Pulsa Stop en cada diálogo de grabación para finalizar. Reproducción y grabación son operaciones independientes. Comprueba el espacio disponible y los derechos de grabación aplicables. En sistemas RAM, elige un disco persistente montado para conservar las grabaciones tras reiniciar.
+
+8. BANDEJA DEL SISTEMA
+Haz clic izquierdo en el icono para restaurar la ventana principal. El clic derecho ofrece Restore, Mini Player, Last Station, Preferences, Stop Stream, Pause/Play, Select Player, Stream Info, Volume Control, Stream Ripping, Now Playing y Exit. El clic central está desactivado. Minimizar permite escuchar en segundo plano. Quit o Exit cierran YRadio; la X de la ventana principal también sale del programa. Detén explícitamente las grabaciones antes de salir.
+
+9. PREFERENCIAS Y MODO ECO
+Abre Preferences desde la bandeja. Eco mode reduce la frecuencia de comprobación de metadatos de los bucles principales de 2 a 8 segundos y suprime los avisos automáticos de reproducción. El mini tiene su propio bucle de dos segundos. Hide taskbar entry permite excluir la ventana principal de la barra de tareas cuando están disponibles xdotool y xprop; reinicia YRadio después de cambiarlo. Se conserva el icono original de bandeja; no requiere KDocker.
+
+10. CONFIGURACIÓN Y COPIAS DE SEGURIDAD
+Las listas y preferencias se guardan en ~/.yradio. El destino de grabación se recuerda en ~/.config/streamrip.conf. Cierra YRadio antes de copiar o restaurar archivos. Ejemplo: cp -a ~/.yradio ~/.yradio-backup (elige otro destino si ya existe). En instalaciones RAM guarda la copia en almacenamiento persistente. No borres la configuración únicamente para solucionar un problema de reproducción.
+
+11. SOLUCIÓN DE PROBLEMAS
+Sin sonido: comprueba volumen, salida de audio, otra emisora y reproductor seleccionado. Fallo de búsqueda: revisa Internet/DNS, cambia la consulta y vuelve a intentar. Categoría ausente: borra la búsqueda y recarga o reinicia. El mini no oculta la principal: comprueba xdotool y la compatibilidad X11. Sin control de volumen: instala alsa-utils o el paquete que proporciona pactl. Fallo de grabación: revisa permisos, espacio y disponibilidad de mpv/streamripper. Ejecuta yradio desde una terminal para consultar errores. La comprobación de inicio exige YAD 0.37 o posterior. Se necesitan Bash, curl, GNU awk y al menos un reproductor; xdotool/xprop son recomendables para integrar las ventanas.
+
+12. NOVEDADES RESPECTO A 1.9.6-6
+Mini permanente, grabación desde el mini, ocultación y recuperación automática de la principal, lista Recent, Last Station, modo Eco, ocultación configurable en la barra de tareas, búsquedas con límites y servidores alternativos, directorio FIFO privado y corrección del bucle de metadatos. Se mantienen reproducción, listas y grabación originales. Es una beta: el comportamiento gráfico puede variar según el escritorio. Esta versión no incorpora volumen independiente, grabaciones programadas ni temporizador de apagado.
+
+13. CRÉDITOS Y ENLACES
+YRadio original: fredx181. Interfaz basada en el trabajo de Victor Ananjevsky; aportaciones al volumen de misko_2083 y Majestic; contribución a la búsqueda CSV atribuida a MochiMoppel en el código. Mejoras y ayuda bilingüe: PP4MNK.
+Radio Browser: https://www.radio-browser.info/
+Foro Puppy Linux: https://forum.puppylinux.com/
+EasyOS: https://easyos.org/
